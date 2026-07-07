@@ -2,7 +2,7 @@ import {Request, Response, Router} from 'express';
 
 export const videosRouter = Router({});
 
-type Video = {
+interface Video {
     id: number
     title: string
     author: string
@@ -10,7 +10,7 @@ type Video = {
     minAgeRestriction: number | null // почему тут так делаем? 1й
     createdAt: string
     publicationDate: string
-    availableResolutions: string[] // как это тоже понять, в документации я вижу что это массив в котором есть строки
+    availableResolutions: Array<string> // как это тоже понять, в документации я вижу что это массив в котором есть строки//массив из строк?
 }
 
 type Erromessages = {
@@ -21,11 +21,11 @@ type Erromessages = {
 const videos: Video[] = [];
 
 
-videosRouter.get('/hometask_01/api/videos' , (req: Request, res: Response) => {
+videosRouter.get('/' , (req: Request, res: Response) => {
     res.send(videos).status(200)
 })
-videosRouter.post('/hometask_01/api/videos' , (req: Request, res: Response) => {
-    const {title,author,availableResolutions} = req.body; // как он разделяет запрос? понимая что одно title, другое автор и так далее 2й вопрос
+videosRouter.post('/' , (req: Request, res: Response) => {
+    const {title, author, availableResolutions} = req.body; // как он разделяет запрос? понимая что одно title, другое автор и так далее 2й вопрос
     const errors: Erromessages[] = []
     if (!title || typeof title !== 'string') {
         errors.push({ message: 'title is required', field: 'title' })
@@ -42,18 +42,18 @@ videosRouter.post('/hometask_01/api/videos' , (req: Request, res: Response) => {
 
     const newVideo = {
         id: Date.now(),
-        title: title,
-        author: author,
+        title,
+        author,
         canBeDownloaded: true,
         minAgeRestriction: null,
         createdAt: new Date().toISOString(),
         publicationDate: new Date().toISOString(),
-        availableResolutions: availableResolutions
+        availableResolutions
     }
     videos.push(newVideo)
     res.status(201).json(newVideo)
 })
-videosRouter.get('/hometask_01/api/videos/:id', (req: Request, res: Response) => {
+videosRouter.get('/:id', (req: Request, res: Response) => {
     const id = Number(req.params.id)
     const video = videos.find(v => v.id === id)
     if (video) {
@@ -62,7 +62,7 @@ videosRouter.get('/hometask_01/api/videos/:id', (req: Request, res: Response) =>
         res.status(404).send('Video not found')
     }
 })
-videosRouter.put('/hometask_01/api/videos/:id', (req: Request, res: Response) => {
+videosRouter.put('/:id', (req: Request, res: Response) => {
     const updateVideo = videos.find(v => v.id === Number(req.params.id))
     if (!updateVideo) {
         return res.sendStatus(404)
@@ -93,7 +93,7 @@ videosRouter.put('/hometask_01/api/videos/:id', (req: Request, res: Response) =>
 
     res.status(204).send()
 })
-videosRouter.delete('/hometask_01/api/videos/:id', (req: Request, res: Response) => {
+videosRouter.delete('/:id', (req: Request, res: Response) => {
     const videoId = videos.findIndex(v => v.id === Number(req.params.id))
     if (videoId){
         videos.splice(videoId,1)
