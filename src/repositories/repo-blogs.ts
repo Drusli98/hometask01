@@ -30,25 +30,27 @@ export const blogsRepository = {
         return blogs.find(blog => blog.id === id)
     },
 
-    updateBlog (id:number,name: string, description: string, websiteUrl: string) {
-        let requiredBlog = blogs.find(blog => blog.id === id)
-        if(requiredBlog){
-            requiredBlog = {
-                id,
-                name,
-                description,
-                websiteUrl
-            }
-        }
-        return
-    },
-
-    deleteBlog (id: number) {
+    updateBlog (id: number, name: string, description: string, websiteUrl: string) {
         const requiredBlog = blogs.find(blog => blog.id === id)
-        if (requiredBlog) {
-            blogs.splice(requiredBlog.id, 1)
+        if(requiredBlog){
+            requiredBlog.name = name
+            requiredBlog.description = description
+            requiredBlog.websiteUrl = websiteUrl
             return true
         }
         return false
+    },
+
+    deleteBlog (id: number) {
+        const blogIndex = blogs.findIndex(blog => blog.id === id)
+        if (blogIndex === -1) {
+            return false
+        }
+        blogs.splice(blogIndex, 1)
+        return true
+    },
+
+    deleteAllBlogs() {
+        blogs.length = 0
     }
 }

@@ -18,7 +18,7 @@ type Erromessages = {
     field: string
 }
 
-const videos: Video[] = [];
+export const videos: Video[] = [];
 
 
 videosRouter.get('/' , (req: Request, res: Response) => {
