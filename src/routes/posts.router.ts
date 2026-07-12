@@ -12,7 +12,6 @@ import {postsRepository} from "../repositories/repo-posts";
 
 
 export const postsRouter = Router({});
-
 postsRouter.get('/', (req: Request, res: Response) => {
     const all = postsRepository.getAllPosts()
     res.status(200).json(all)
