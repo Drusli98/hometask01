@@ -5,7 +5,7 @@ interface Blogs {
     websiteUrl: string
 }
 
-const blogs: Blogs[] = []
+export const blogs: Blogs[] = []
 
 export const blogsRepository = {
 
