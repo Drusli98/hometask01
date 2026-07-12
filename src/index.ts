@@ -13,4 +13,9 @@ app.use('/videos' ,videosRouter)
 app.use('/blogs', blogsRouter)
 app.use('/testing', testingRouter)
 app.use('/posts', postsRouter)
-app.listen(port, () => console.log(`Example app listening on port ${port}!`));
+
+if (!process.env.VERCEL) {
+    app.listen(port, () => console.log(`Example app listening on port ${port}!`));
+}
+
+export default app;
