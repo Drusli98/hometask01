@@ -5,7 +5,7 @@ export const blogsNameValidation = body('name')
     .trim()
     .isLength({min: 3, max: 15})
     .withMessage('name is incorrect');
-
+// pupidipipu
 export const blogsDescriptionValidation = body('description')
     .isString().withMessage('description must be a string')
     .trim()
